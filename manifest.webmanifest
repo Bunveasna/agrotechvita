@@ -1,0 +1,54 @@
+{
+  "id": "./",
+  "name": "agrotechvita — ផលិតផលថ្នាំកសិកម្ម",
+  "short_name": "agrotechvita",
+  "description": "ផលិតផលថ្នាំកសិកម្ម ថ្នាំការពារដំណាំ និងជីបំប៉នគុណភាពខ្ពស់ពី agrotechvita",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0F4D8B",
+  "background_color": "#F8FAFD",
+  "lang": "km",
+  "categories": ["shopping", "business", "productivity"],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "មើលផលិតផលទាំងអស់",
+      "short_name": "ផលិតផល",
+      "url": "./#products",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "វីដេអូណែនាំផលិតផល",
+      "short_name": "វីដេអូ",
+      "url": "./videos.html",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "ទំនាក់ទំនង និងប្រឹក្សា",
+      "short_name": "ទំនាក់ទំនង",
+      "url": "./#contact",
+      "icons": [{ "src": "assets/icons/icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

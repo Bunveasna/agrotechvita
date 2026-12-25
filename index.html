@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="agrotechvita — ផ្គត់ផ្គង់ផលិតផលថ្នាំកសិកម្ម ថ្នាំការពារដំណាំ និងជីបំប៉នគុណភាពខ្ពស់ ព្រមទាំងការប្រឹក្សាបច្ចេកទេសដាំដុះដោយអ្នកជំនាញ។" />
+  <meta name="theme-color" content="#0F4D8B" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="agrotechvita" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="km_KH" />
+  <meta property="og:site_name" content="agrotechvita" />
+  <meta property="og:title" content="agrotechvita | ផលិតផលថ្នាំកសិកម្ម និងការពារដំណាំ" />
+  <meta property="og:description" content="ផ្គត់ផ្គង់ផលិតផលថ្នាំកសិកម្ម ថ្នាំការពារដំណាំ និងជីបំប៉នគុណភាពខ្ពស់ ព្រមទាំងការប្រឹក្សាបច្ចេកទេសដាំដុះ។" />
+  <meta property="og:image" content="assets/hero-farm.jpg" />
+  <title>agrotechvita | ផលិតផលថ្នាំកសិកម្ម និងការពារដំណាំ</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header / Navigation -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="agrotechvita ទំព័រដើម">
+        <img src="assets/logo-agrotechvita.png" alt="agrotechvita" class="brand-logo" />
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="ម៉ឺនុយចម្បង">
+        <a href="#home" class="nav-link active">ទំព័រដើម</a>
+        <a href="#products" class="nav-link">ផលិតផល</a>
+        <a href="videos.html" class="nav-link">វីដេអូណែនាំ</a>
+        <a href="#safety" class="nav-link">ការប្រើប្រាស់សុវត្ថិភាព</a>
+        <a href="#about" class="nav-link">អំពីយើង</a>
+        <a href="#contact" class="nav-link">ទំនាក់ទំនង</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="install-btn" id="installAppBtn" aria-label="ដំឡើងកម្មវិធី agrotechvita">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+          <span class="install-btn-label">ដំឡើង App</span>
+        </button>
+
+        <button type="button" class="order-btn" id="openOrderBtn" aria-label="បើកបញ្ជីបញ្ជាទិញ">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" />
+          </svg>
+          <span class="order-btn-label">បញ្ជីបញ្ជាទិញ</span>
+          <span class="order-badge" id="orderBadge">0</span>
+        </button>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="បើកម៉ឺនុយ" aria-expanded="false" aria-controls="mainNav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Offline Banner -->
+  <div class="offline-banner hidden" id="offlineBanner" role="status" aria-live="polite">
+    កំពុងប្រើប្រាស់ដោយគ្មានអ៊ីនធឺណិត (Offline) — អ្នកនៅតែអាចបើកមើលបញ្ជីផលិតផលបានធម្មតា។
+  </div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-media">
+        <img src="assets/hero-farm.jpg" alt="វាលស្រែបៃតងស្រស់ស្អាតនៅកម្ពុជា" class="hero-img" />
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="container hero-content">
+        <span class="hero-pill">
+          <span class="dot" aria-hidden="true"></span>
+          ផលិតផលមានការចុះបញ្ជី និងស្តង់ដារគុណភាព
+        </span>
+        <h1>ដំណោះស្រាយការពារដំណាំ និងបង្កើនទិន្នផលប្រកបដោយប្រសិទ្ធភាព</h1>
+        <p class="hero-desc">
+          ផ្គត់ផ្គង់ថ្នាំសម្លាប់សត្វល្អិត ថ្នាំការពារជំងឺផ្សិត ថ្នាំកំចាត់ស្មៅ និងជីបំប៉នស្លឹកគុណភាពខ្ពស់ សម្រាប់ដំណាំស្រូវ បន្លែ និងដំណាំហូបផ្លែ ដោយមានការណែនាំបច្ចេកទេសត្រឹមត្រូវ។
+        </p>
+        <div class="hero-actions">
+          <a href="#products" class="btn btn-primary">
+            មើលផលិតផលទាំងអស់
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+          <a href="videos.html" class="btn btn-video-hero">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" />
+            </svg>
+            ទស្សនាវីដេអូ
+          </a>
+          <a href="#contact" class="btn btn-outline-light">ពិគ្រោះយោបល់ដោយឥតគិតថ្លៃ</a>
+        </div>
+
+        <div class="hero-trust-grid">
+          <div class="trust-item">
+            <strong>១០០% ផលិតផលសុទ្ធ</strong>
+            <span>ធានាគុណភាព និងប្រភពច្បាស់លាស់</span>
+          </div>
+          <div class="trust-item">
+            <strong>ដឹកជញ្ជូន ២៥ ខេត្ត-រាជធានី</strong>
+            <span>សេវារហ័ស ទាន់ពេលវេលាដាំដុះ</span>
+          </div>
+          <div class="trust-item">
+            <strong>ប្រឹក្សាបច្ចេកទេសឥតគិតថ្លៃ</strong>
+            <span>ណែនាំកម្រិតប្រើតាមប្រភេទដំណាំ</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Product Catalog Section -->
+    <section class="section products-section" id="products">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">បញ្ជីផលិតផល</span>
+          <h2>ផលិតផលថ្នាំកសិកម្ម និងជីបំប៉ន</h2>
+          <p>ជ្រើសរើសតាមប្រភេទផលិតផល ឬស្វែងរកតាមឈ្មោះដំណាំ និងសត្វល្អិត ដើម្បីមើលព័ត៌មានលម្អិត និងកម្រិតប្រើប្រាស់។</p>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="category-tabs" role="tablist" aria-label="ប្រភេទផលិតផល">
+            <button type="button" class="tab-btn active" data-category="all" role="tab" aria-selected="true">ទាំងអស់</button>
+            <button type="button" class="tab-btn" data-category="insecticide" role="tab" aria-selected="false">ថ្នាំសម្លាប់សត្វល្អិត</button>
+            <button type="button" class="tab-btn" data-category="herbicide" role="tab" aria-selected="false">ថ្នាំកំចាត់ស្មៅ</button>
+          </div>
+
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input type="search" id="searchInput" placeholder="ស្វែងរកឈ្មោះថ្នាំ ធាតុសកម្ម ដំណាំ ឬស្មៅ (ឧ. Vayego, ស្មៅ, មមាច)..." aria-label="ស្វែងរកផលិតផល" />
+          </div>
+        </div>
+
+        <div class="catalog-meta">
+          <span id="productCount">បង្ហាញ 7 ផលិតផល</span>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <!-- Cards rendered dynamically by script.js -->
+        </div>
+
+        <div class="empty-state hidden" id="emptyState">
+          <p>មិនមានផលិតផលត្រូវនឹងការស្វែងរករបស់អ្នកទេ។ សូមសាកល្បងពាក្យគន្លឹះផ្សេង ឬជ្រើសរើសប្រភេទ «ទាំងអស់»។</p>
+          <button type="button" class="btn btn-secondary" id="resetFilterBtn">បង្ហាញផលិតផលទាំងអស់វិញ</button>
+        </div>
+
+        <div class="video-cta-bar">
+          <div class="video-cta-text">
+            <span class="video-cta-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" />
+              </svg>
+            </span>
+            <div>
+              <strong>ចង់ទស្សនាវីដេអូណែនាំផលិតផល និងវិធីប្រើប្រាស់?</strong>
+              <p>មើលវីដេអូពិតប្រាកដអំពីប្រសិទ្ធភាពថ្នាំការពារដំណាំរបស់ agrotechvita នៅទំព័រវីដេអូ។</p>
+            </div>
+          </div>
+          <a href="videos.html" class="btn btn-primary">
+            ទស្សនាវីដេអូ
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Safety & Usage Guide Section -->
+    <section class="section safety-section" id="safety">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">គោលការណ៍ប្រើប្រាស់ត្រឹមត្រូវ</span>
+          <h2>ការណែនាំប្រើប្រាស់ថ្នាំកសិកម្មដោយសុវត្ថិភាព</h2>
+          <p>ការប្រើប្រាស់តាមក្បួនខ្នាតបច្ចេកទេស ជួយឱ្យដំណាំទទួលបានផលខ្ពស់ ការពារសុខភាពកសិករ និងថែរក្សាបរិស្ថាន។</p>
+        </div>
+
+        <div class="safety-grid">
+          <article class="safety-card">
+            <div class="safety-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+            </div>
+            <h3>១. អានស្លាក និងវាល់កម្រិតត្រឹមត្រូវ</h3>
+            <p>អានការណែនាំលើសំបកដបជានិច្ច មុនពេលលាយថ្នាំ។ កុំប្រើលើសកម្រិតណែនាំ ដើម្បីជៀសវាងការស៊ាំថ្នាំ និងការខូចខាតដល់ដំណាំ។</p>
+          </article>
+
+          <article class="safety-card">
+            <div class="safety-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </div>
+            <h3>២. ពាក់សម្ភារៈការពារខ្លួនជានិច្ច</h3>
+            <p>ស្លៀកពាក់អាវដៃវែង ខោជើងវែង ពាក់ម៉ាស់ ស្រោមដៃ វ៉ែនតា និងស្បែកជើងកវែង រាល់ពេលលាយ និងបាញ់ថ្នាំកសិកម្ម។</p>
+          </article>
+
+          <article class="safety-card">
+            <div class="safety-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2" />
+                <path d="M9.6 4.6A2 2 0 1 1 11 8H2" />
+                <path d="M12.6 19.4A2 2 0 1 0 14 16H2" />
+              </svg>
+            </div>
+            <h3>៣. បាញ់ពេលត្រជាក់ និងតាមទិសខ្យល់</h3>
+            <p>គួរបាញ់នៅពេលព្រឹកព្រលឹម ឬពេលល្ងាចដែលមិនក្តៅខ្លាំង និងបាញ់បណ្តោយតាមទិសខ្យល់ មិនត្រូវបាញ់បញ្ច្រាសខ្យល់ឡើយ។</p>
+          </article>
+
+          <article class="safety-card">
+            <div class="safety-icon" aria-hidden="true">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+            <h3>៤. គោរពរយៈពេលឈប់បាញ់ និងទុកដាក់</h3>
+            <p>ឈប់បាញ់ថ្នាំមុនថ្ងៃប្រមូលផលតាមការកំណត់លើស្លាក។ ទុកដាក់ថ្នាំក្នុងកន្លែងមានសោ ឆ្ងាយពីដៃកុមារ ចំណីអាហារ និងប្រភពទឹក។</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section about-section" id="about">
+      <div class="container about-grid">
+        <div class="about-visual">
+          <img src="assets/hero-farm.jpg" alt="ដំណាំកសិកម្មលូតលាស់ល្អ" class="about-img" />
+          <div class="about-stat-card">
+            <strong>១០+ ឆ្នាំ</strong>
+            <span>បទពិសោធន៍ផ្គត់ផ្គង់ និងប្រឹក្សាវិស័យកសិកម្មនៅកម្ពុជា</span>
+          </div>
+        </div>
+
+        <div class="about-content">
+          <span class="section-eyebrow">អំពី agrotechvita</span>
+          <h2>ដៃគូទុកចិត្តរបស់កសិករគ្រប់រដូវកាល</h2>
+          <p>
+            «agrotechvita» បង្កើតឡើងក្នុងគោលបំណងជួយកសិករកម្ពុជាទទួលបានផលិតផលថ្នាំការពារដំណាំ និងជីបំប៉នដែលមានគុណភាពពិតប្រាកដ តម្លៃសមរម្យ ព្រមទាំងការណែនាំបច្ចេកទេសត្រឹមត្រូវ ដើម្បីកាត់បន្ថយការចំណាយ និងបង្កើនទិន្នផលប្រកបដោយនិរន្តរភាព។
+          </p>
+
+          <ul class="about-list">
+            <li>
+              <span class="check-icon" aria-hidden="true">✓</span>
+              <div>
+                <strong>ជ្រើសរើសផលិតផលមានគុណភាពខ្ពស់</strong>
+                <p>ផលិតផលគ្រប់មុខត្រូវបានពិនិត្យប្រភព កាលបរិច្ឆេទ និងស្តង់ដារសុវត្ថិភាពច្បាស់លាស់។</p>
+              </div>
+            </li>
+            <li>
+              <span class="check-icon" aria-hidden="true">✓</span>
+              <div>
+                <strong>ក្រុមការងារបច្ចេកទេសជួយពិនិត្យដំណាំ</strong>
+                <p>អាចផ្ញើរូបភាពស្លឹក ឬបញ្ហាដំណាំតាម Telegram ដើម្បីទទួលការណែនាំថ្នាំត្រូវតាមជំងឺ។</p>
+              </div>
+            </li>
+            <li>
+              <span class="check-icon" aria-hidden="true">✓</span>
+              <div>
+                <strong>ផ្គត់ផ្គង់ទាំងលក់រាយ និងបោះដុំ</strong>
+                <p>មានតម្លៃពិសេសសម្រាប់ដេប៉ូចែកចាយ សហគមន៍កសិកម្ម និងកសិដ្ឋានខ្នាតធំ។</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Consultation Section -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-wrapper">
+          <div class="contact-info">
+            <span class="section-eyebrow">ទំនាក់ទំនង និងប្រឹក្សា</span>
+            <h2>ត្រូវការជំនួយជ្រើសរើសថ្នាំត្រូវតាមដំណាំ?</h2>
+            <p>សូមទាក់ទងមកក្រុមការងាររបស់យើងផ្ទាល់តាម Telegram ឬ Facebook Page ដើម្បីទទួលការប្រឹក្សាបច្ចេកទេស និងបញ្ជាទិញផលិតផល។</p>
+
+            <div class="contact-details">
+              <div class="contact-row">
+                <div class="contact-icon telegram-icon-tile" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M21.94 4.66a1.5 1.5 0 0 0-1.6-.25L2.76 11.4a1.45 1.45 0 0 0 .08 2.72l4.46 1.48 1.72 5.33a1.2 1.2 0 0 0 2.02.47l2.53-2.61 4.55 3.36a1.5 1.5 0 0 0 2.36-.91l2.8-14.95a1.5 1.5 0 0 0-1.34-1.63ZM9.9 15.17l-.84 3.19-.97-3.01 9.48-6.95-7.67 6.77Z" />
+                  </svg>
+                </div>
+                <div>
+                  <span>Telegram ផ្ទាល់</span>
+                  <strong>
+                    <a href="https://t.me/BUNVEASNA168" target="_blank" rel="noopener noreferrer" class="contact-link">@BUNVEASNA168 (ចុចដើម្បីឆាតផ្ទាល់ →)</a>
+                  </strong>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <div class="contact-icon facebook-icon-tile" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M13.5 22v-8.2h2.76l.41-3.2H13.5V8.56c0-.93.26-1.56 1.59-1.56h1.7V4.14c-.29-.04-1.3-.14-2.48-.14-2.45 0-4.13 1.5-4.13 4.24v2.36H7.4v3.2h2.78V22h3.32Z" />
+                  </svg>
+                </div>
+                <div>
+                  <span>Facebook Page ផ្លូវការ</span>
+                  <strong>
+                    <a href="https://www.facebook.com/profile.php?id=100063744175092" target="_blank" rel="noopener noreferrer" class="contact-link facebook-link">agrotechvita Facebook Page (ចុចដើម្បីមើល Page →)</a>
+                  </strong>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </div>
+                <div>
+                  <span>ទីតាំងហាង</span>
+                  <strong>ផ្លូវជាតិលេខ ៦ រាជធានីភ្នំពេញ (ដឹកជញ្ជូនទូទាំងប្រទេស)</strong>
+                </div>
+              </div>
+
+              <div class="contact-row">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                </div>
+                <div>
+                  <span>ម៉ោងធ្វើការ</span>
+                  <strong>ច័ន្ទ - សុក្រ៖ 8:00 ព្រឹក – 5:00 ល្ងាច</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-direct-card">
+            <img src="assets/telegram-qr.png" alt="ស្កេន QR Code Telegram @BUNVEASNA168" class="contact-direct-qr" />
+            <h3>ស្កេន QR ឬចុចឆាតផ្ទាល់</h3>
+            <p>បើកកាមេរ៉ា ឬ Telegram ស្កេនដើម្បីទាក់ទងទៅ <strong>@BUNVEASNA168</strong> ឬចុចប៊ូតុងខាងក្រោមដើម្បីសួរតម្លៃ និងបញ្ជាទិញភ្លាមៗ។</p>
+            <div class="contact-direct-actions">
+              <a href="https://t.me/BUNVEASNA168" target="_blank" rel="noopener noreferrer" class="btn btn-telegram btn-full">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M21.94 4.66a1.5 1.5 0 0 0-1.6-.25L2.76 11.4a1.45 1.45 0 0 0 .08 2.72l4.46 1.48 1.72 5.33a1.2 1.2 0 0 0 2.02.47l2.53-2.61 4.55 3.36a1.5 1.5 0 0 0 2.36-.91l2.8-14.95a1.5 1.5 0 0 0-1.34-1.63ZM9.9 15.17l-.84 3.19-.97-3.01 9.48-6.95-7.67 6.77Z" />
+                </svg>
+                ឆាតតាម Telegram (@BUNVEASNA168)
+              </a>
+              <a href="https://www.facebook.com/profile.php?id=100063744175092" target="_blank" rel="noopener noreferrer" class="btn btn-facebook btn-full">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M13.5 22v-8.2h2.76l.41-3.2H13.5V8.56c0-.93.26-1.56 1.59-1.56h1.7V4.14c-.29-.04-1.3-.14-2.48-.14-2.45 0-4.13 1.5-4.13 4.24v2.36H7.4v3.2h2.78V22h3.32Z" />
+                </svg>
+                បើក Facebook Page
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand footer-brand-link" aria-label="agrotechvita ទំព័រដើម">
+          <img src="assets/logo-agrotechvita.png" alt="agrotechvita" class="brand-logo brand-logo-light" />
+        </a>
+        <p>ផ្គត់ផ្គង់ផលិតផលការពារដំណាំ និងជីបំប៉នគុណភាពខ្ពស់ ដើម្បីទិន្នផលប្រសើរ និងកសិកម្មប្រកបដោយសុវត្ថិភាព។</p>
+        <div class="footer-social">
+          <a href="https://www.facebook.com/profile.php?id=100063744175092" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="Facebook Page របស់ agrotechvita">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M13.5 22v-8.2h2.76l.41-3.2H13.5V8.56c0-.93.26-1.56 1.59-1.56h1.7V4.14c-.29-.04-1.3-.14-2.48-.14-2.45 0-4.13 1.5-4.13 4.24v2.36H7.4v3.2h2.78V22h3.32Z" />
+            </svg>
+            Facebook Page
+          </a>
+          <a href="https://t.me/BUNVEASNA168" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="Telegram @BUNVEASNA168">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21.94 4.66a1.5 1.5 0 0 0-1.6-.25L2.76 11.4a1.45 1.45 0 0 0 .08 2.72l4.46 1.48 1.72 5.33a1.2 1.2 0 0 0 2.02.47l2.53-2.61 4.55 3.36a1.5 1.5 0 0 0 2.36-.91l2.8-14.95a1.5 1.5 0 0 0-1.34-1.63ZM9.9 15.17l-.84 3.19-.97-3.01 9.48-6.95-7.67 6.77Z" />
+            </svg>
+            Telegram
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-links">
+        <h4>តំណភ្ជាប់រហ័ស</h4>
+        <a href="#home">ទំព័រដើម</a>
+        <a href="#products">ផលិតផលទាំងអស់</a>
+        <a href="videos.html">វីដេអូណែនាំ</a>
+        <a href="#safety">ការប្រើប្រាស់សុវត្ថិភាព</a>
+        <a href="#about">អំពីយើង</a>
+        <a href="#contact">ទំនាក់ទំនង</a>
+      </div>
+
+      <div class="footer-links">
+        <h4>ប្រភេទផលិតផល</h4>
+        <a href="#products" data-footer-cat="all">ផលិតផលទាំងអស់</a>
+        <a href="#products" data-footer-cat="insecticide">ថ្នាំសម្លាប់សត្វល្អិត</a>
+        <a href="#products" data-footer-cat="herbicide">ថ្នាំកំចាត់ស្មៅ</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© ២០២៦ agrotechvita។ រក្សាសិទ្ធិគ្រប់យ៉ាង។</p>
+      <p class="footer-note">សូមអានស្លាកណែនាំ និងប្រើប្រាស់ថ្នាំកសិកម្មដោយសុវត្ថិភាពជានិច្ច។</p>
+    </div>
+  </footer>
+
+  <!-- Product Detail Modal -->
+  <div class="modal-backdrop hidden" id="productModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeModalBtn" aria-label="បិទផ្ទាំងព័ត៌មាន">✕</button>
+      <div class="modal-body" id="modalBody">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Inquiry Slide-Over Drawer -->
+  <div class="drawer-backdrop hidden" id="orderDrawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h3 id="drawerTitle">បញ្ជីបញ្ជាទិញរបស់អ្នក</h3>
+        <button type="button" class="modal-close" id="closeDrawerBtn" aria-label="បិទបញ្ជីបញ្ជាទិញ">✕</button>
+      </div>
+
+      <div class="drawer-items" id="drawerItems">
+        <!-- Populated dynamically -->
+      </div>
+
+      <div class="drawer-footer">
+        <div class="drawer-total">
+          <span id="drawerTotalLabel">ចំនួនសរុប៖</span>
+          <strong id="drawerTotal">0 មុខ</strong>
+        </div>
+        <div class="drawer-actions">
+          <button type="button" class="btn btn-telegram btn-full" id="sendTelegramOrderBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M21.94 4.66a1.5 1.5 0 0 0-1.6-.25L2.76 11.4a1.45 1.45 0 0 0 .08 2.72l4.46 1.48 1.72 5.33a1.2 1.2 0 0 0 2.02.47l2.53-2.61 4.55 3.36a1.5 1.5 0 0 0 2.36-.91l2.8-14.95a1.5 1.5 0 0 0-1.34-1.63ZM9.9 15.17l-.84 3.19-.97-3.01 9.48-6.95-7.67 6.77Z" />
+            </svg>
+            ផ្ញើបញ្ជីបញ្ជាទិញទៅ Telegram ផ្ទាល់
+          </button>
+          <button type="button" class="btn btn-facebook btn-full" id="sendFacebookOrderBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M13.5 22v-8.2h2.76l.41-3.2H13.5V8.56c0-.93.26-1.56 1.59-1.56h1.7V4.14c-.29-.04-1.3-.14-2.48-.14-2.45 0-4.13 1.5-4.13 4.24v2.36H7.4v3.2h2.78V22h3.32Z" />
+            </svg>
+            បញ្ជាទិញតាម Facebook Page
+          </button>
+          <button type="button" class="btn btn-secondary btn-full" id="copyOrderBtn">ចម្លងបញ្ជីបញ្ជាទិញ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install App Guide Modal -->
+  <div class="modal-backdrop hidden" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="modal-card install-modal-card">
+      <button type="button" class="modal-close" id="closeInstallModalBtn" aria-label="បិទផ្ទាំងណែនាំដំឡើង App">✕</button>
+      <div class="install-modal-header">
+        <img src="assets/icons/icon-192.png" alt="agrotechvita App Icon" class="install-app-icon" />
+        <div>
+          <h3 id="installModalTitle">ដំឡើង App agrotechvita</h3>
+          <p>ដាក់លើអេក្រង់ទូរស័ព្ទ ដើម្បីបើកមើលផលិតផលបានលឿន និងប្រើពេលគ្មានអ៊ីនធឺណិត។</p>
+        </div>
+      </div>
+
+      <div class="install-steps-grid">
+        <div class="install-step-box">
+          <h4>សម្រាប់ទូរស័ព្ទ Android (Chrome)</h4>
+          <ol>
+            <li>ចុចប៊ូតុងម៉ឺនុយ <strong>⋮</strong> នៅជ្រុងខាងលើស្តាំ</li>
+            <li>ជ្រើសរើស <strong>«ដំឡើងកម្មវិធី / Install app»</strong> ឬ <strong>«Add to Home screen»</strong></li>
+            <li>ចុច <strong>«Install»</strong> ជាការស្រេច</li>
+          </ol>
+        </div>
+
+        <div class="install-step-box">
+          <h4>សម្រាប់ទូរស័ព្ទ iPhone (Safari)</h4>
+          <ol>
+            <li>បើកតំណភ្ជាប់នេះក្នុងកម្មវិធី <strong>Safari</strong></li>
+            <li>ចុចប៊ូតុង <strong>Share</strong> (ប្រអប់មានព្រួញឡើងលើ) នៅខាងក្រោម</li>
+            <li>អូសឡើង រួចចុច <strong>«Add to Home Screen»</strong> → <strong>«Add»</strong></li>
+          </ol>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-primary btn-full hidden" id="triggerNativeInstallBtn">ដំឡើង App ឥឡូវនេះ</button>
+    </div>
+  </div>
+
+  <!-- Mobile App Bottom Navigation Bar -->
+  <nav class="mobile-app-bar" aria-label="ម៉ឺនុយ App ខាងក្រោម">
+    <a href="#home" class="app-tab active" data-app-tab="home">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+        <polyline points="9 22 9 12 15 12 15 22" />
+      </svg>
+      <span>ទំព័រដើម</span>
+    </a>
+    <a href="#products" class="app-tab" data-app-tab="products">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect width="7" height="7" x="3" y="3" rx="1" />
+        <rect width="7" height="7" x="14" y="3" rx="1" />
+        <rect width="7" height="7" x="14" y="14" rx="1" />
+        <rect width="7" height="7" x="3" y="14" rx="1" />
+      </svg>
+      <span>ផលិតផល</span>
+    </a>
+    <a href="videos.html" class="app-tab" data-app-tab="videos">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="10" />
+        <polygon points="10 8 16 12 10 16 10 8" />
+      </svg>
+      <span>វីដេអូ</span>
+    </a>
+    <button type="button" class="app-tab" id="mobileOrderBtn" aria-label="បើកបញ្ជីបញ្ជាទិញ">
+      <span class="app-tab-icon-wrap">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+          <path d="M3 6h18" />
+          <path d="M16 10a4 4 0 0 1-8 0" />
+        </svg>
+        <span class="app-tab-badge" id="mobileOrderBadge">0</span>
+      </span>
+      <span>បញ្ជាទិញ</span>
+    </button>
+    <a href="#contact" class="app-tab" data-app-tab="contact">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+      </svg>
+      <span>ទំនាក់ទំនង</span>
+    </a>
+  </nav>
+
+  <!-- Floating Social Buttons (Facebook Page + Telegram) -->
+  <div class="social-fab-stack">
+    <a
+      href="https://www.facebook.com/profile.php?id=100063744175092"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="facebook-fab"
+      aria-label="បើក Facebook Page របស់ agrotechvita"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M13.5 22v-8.2h2.76l.41-3.2H13.5V8.56c0-.93.26-1.56 1.59-1.56h1.7V4.14c-.29-.04-1.3-.14-2.48-.14-2.45 0-4.13 1.5-4.13 4.24v2.36H7.4v3.2h2.78V22h3.32Z" />
+      </svg>
+      <span>Facebook Page</span>
+    </a>
+
+    <a
+      href="https://t.me/BUNVEASNA168?text=%E1%9E%9F%E1%9E%BD%E1%9E%9F%E1%9F%92%E1%9E%8F%E1%9E%B8%20agrotechvita!%20%E1%9E%81%E1%9F%92%E1%9E%89%E1%9E%BB%E1%9F%86%E1%9E%85%E1%9E%84%E1%9F%8B%E1%9E%9F%E1%9E%BD%E1%9E%9A%E1%9E%96%E1%9F%90%E1%9E%8F%E1%9F%8C%E1%9E%98%E1%9E%B6%E1%9E%93%E1%9E%95%E1%9E%9B%E1%9E%B7%E1%9E%8F%E1%9E%95%E1%9E%9B%E1%9E%90%E1%9F%92%E1%9E%93%E1%9E%B6%E1%9F%86%E1%9E%80%E1%9E%9F%E1%9E%B7%E1%9E%80%E1%9E%98%E1%9F%92%E1%9E%98%E1%9F%94"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="telegram-fab"
+      aria-label="ឆាតផ្ទាល់តាម Telegram @BUNVEASNA168"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M21.94 4.66a1.5 1.5 0 0 0-1.6-.25L2.76 11.4a1.45 1.45 0 0 0 .08 2.72l4.46 1.48 1.72 5.33a1.2 1.2 0 0 0 2.02.47l2.53-2.61 4.55 3.36a1.5 1.5 0 0 0 2.36-.91l2.8-14.95a1.5 1.5 0 0 0-1.34-1.63ZM9.9 15.17l-.84 3.19-.97-3.01 9.48-6.95-7.67 6.77Z" />
+      </svg>
+      <span>ឆាត Telegram</span>
+    </a>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
