@@ -1339,6 +1339,16 @@ a {
   margin: 0;
 }
 
+.footer-admin-link {
+  color: rgba(255, 255, 255, 0.85);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-admin-link:hover {
+  color: #ffffff;
+}
+
 /* Modal */
 .modal-backdrop,
 .drawer-backdrop {

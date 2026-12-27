@@ -86,10 +86,10 @@
       <div class="container hero-content">
         <span class="hero-pill">
           <span class="dot" aria-hidden="true"></span>
-          ផលិតផលមានការចុះបញ្ជី និងស្តង់ដារគុណភាព
+          <span data-site-text="heroPill">ផលិតផលមានការចុះបញ្ជី និងស្តង់ដារគុណភាព</span>
         </span>
-        <h1>ដំណោះស្រាយការពារដំណាំ និងបង្កើនទិន្នផលប្រកបដោយប្រសិទ្ធភាព</h1>
-        <p class="hero-desc">
+        <h1 data-site-text="heroTitle">ដំណោះស្រាយការពារដំណាំ និងបង្កើនទិន្នផលប្រកបដោយប្រសិទ្ធភាព</h1>
+        <p class="hero-desc" data-site-text="heroDesc">
           ផ្គត់ផ្គង់ថ្នាំសម្លាប់សត្វល្អិត ថ្នាំការពារជំងឺផ្សិត ថ្នាំកំចាត់ស្មៅ និងជីបំប៉នស្លឹកគុណភាពខ្ពស់ សម្រាប់ដំណាំស្រូវ បន្លែ និងដំណាំហូបផ្លែ ដោយមានការណែនាំបច្ចេកទេសត្រឹមត្រូវ។
         </p>
         <div class="hero-actions">
@@ -137,7 +137,7 @@
         </div>
 
         <div class="catalog-controls">
-          <div class="category-tabs" role="tablist" aria-label="ប្រភេទផលិតផល">
+          <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="ប្រភេទផលិតផល">
             <button type="button" class="tab-btn active" data-category="all" role="tab" aria-selected="true">ទាំងអស់</button>
             <button type="button" class="tab-btn" data-category="insecticide" role="tab" aria-selected="false">ថ្នាំសម្លាប់សត្វល្អិត</button>
             <button type="button" class="tab-btn" data-category="herbicide" role="tab" aria-selected="false">ថ្នាំកំចាត់ស្មៅ</button>
@@ -255,15 +255,15 @@
         <div class="about-visual">
           <img src="assets/hero-farm.jpg" alt="ដំណាំកសិកម្មលូតលាស់ល្អ" class="about-img" />
           <div class="about-stat-card">
-            <strong>១០+ ឆ្នាំ</strong>
+            <strong data-site-text="aboutYears">១០+ ឆ្នាំ</strong>
             <span>បទពិសោធន៍ផ្គត់ផ្គង់ និងប្រឹក្សាវិស័យកសិកម្មនៅកម្ពុជា</span>
           </div>
         </div>
 
         <div class="about-content">
           <span class="section-eyebrow">អំពី agrotechvita</span>
-          <h2>ដៃគូទុកចិត្តរបស់កសិករគ្រប់រដូវកាល</h2>
-          <p>
+          <h2 data-site-text="aboutTitle">ដៃគូទុកចិត្តរបស់កសិករគ្រប់រដូវកាល</h2>
+          <p data-site-text="aboutDesc">
             «agrotechvita» បង្កើតឡើងក្នុងគោលបំណងជួយកសិករកម្ពុជាទទួលបានផលិតផលថ្នាំការពារដំណាំ និងជីបំប៉នដែលមានគុណភាពពិតប្រាកដ តម្លៃសមរម្យ ព្រមទាំងការណែនាំបច្ចេកទេសត្រឹមត្រូវ ដើម្បីកាត់បន្ថយការចំណាយ និងបង្កើនទិន្នផលប្រកបដោយនិរន្តរភាព។
           </p>
 
@@ -313,7 +313,7 @@
                 <div>
                   <span>Telegram ផ្ទាល់</span>
                   <strong>
-                    <a href="https://t.me/BUNVEASNA168" target="_blank" rel="noopener noreferrer" class="contact-link">@BUNVEASNA168 (ចុចដើម្បីឆាតផ្ទាល់ →)</a>
+                    <a href="https://t.me/BUNVEASNA168" target="_blank" rel="noopener noreferrer" class="contact-link" data-telegram-link="profile">@BUNVEASNA168 (ចុចដើម្បីឆាតផ្ទាល់ →)</a>
                   </strong>
                 </div>
               </div>
@@ -327,8 +327,20 @@
                 <div>
                   <span>Facebook Page ផ្លូវការ</span>
                   <strong>
-                    <a href="https://www.facebook.com/profile.php?id=100063744175092" target="_blank" rel="noopener noreferrer" class="contact-link facebook-link">agrotechvita Facebook Page (ចុចដើម្បីមើល Page →)</a>
+                    <a href="https://www.facebook.com/profile.php?id=100063744175092" target="_blank" rel="noopener noreferrer" class="contact-link facebook-link" data-facebook-link>agrotechvita Facebook Page (ចុចដើម្បីមើល Page →)</a>
                   </strong>
+                </div>
+              </div>
+
+              <div class="contact-row hidden" id="phoneContactRow">
+                <div class="contact-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                </div>
+                <div>
+                  <span>លេខទូរស័ព្ទ</span>
+                  <strong data-site-text="phone"></strong>
                 </div>
               </div>
 
@@ -341,7 +353,7 @@
                 </div>
                 <div>
                   <span>ទីតាំងហាង</span>
-                  <strong>ផ្លូវជាតិលេខ ៦ រាជធានីភ្នំពេញ (ដឹកជញ្ជូនទូទាំងប្រទេស)</strong>
+                  <strong data-site-text="location">ផ្លូវជាតិលេខ ៦ រាជធានីភ្នំពេញ (ដឹកជញ្ជូនទូទាំងប្រទេស)</strong>
                 </div>
               </div>
 
@@ -354,7 +366,7 @@
                 </div>
                 <div>
                   <span>ម៉ោងធ្វើការ</span>
-                  <strong>ច័ន្ទ - សុក្រ៖ 8:00 ព្រឹក – 5:00 ល្ងាច</strong>
+                  <strong data-site-text="workingHours">ច័ន្ទ - សុក្រ៖ 8:00 ព្រឹក – 5:00 ល្ងាច</strong>
                 </div>
               </div>
             </div>
@@ -363,15 +375,15 @@
           <div class="contact-direct-card">
             <img src="assets/telegram-qr.png" alt="ស្កេន QR Code Telegram @BUNVEASNA168" class="contact-direct-qr" />
             <h3>ស្កេន QR ឬចុចឆាតផ្ទាល់</h3>
-            <p>បើកកាមេរ៉ា ឬ Telegram ស្កេនដើម្បីទាក់ទងទៅ <strong>@BUNVEASNA168</strong> ឬចុចប៊ូតុងខាងក្រោមដើម្បីសួរតម្លៃ និងបញ្ជាទិញភ្លាមៗ។</p>
+            <p>បើកកាមេរ៉ា ឬ Telegram ស្កេនដើម្បីទាក់ទងទៅ <strong data-telegram-handle>@BUNVEASNA168</strong> ឬចុចប៊ូតុងខាងក្រោមដើម្បីសួរតម្លៃ និងបញ្ជាទិញភ្លាមៗ។</p>
             <div class="contact-direct-actions">
-              <a href="https://t.me/BUNVEASNA168" target="_blank" rel="noopener noreferrer" class="btn btn-telegram btn-full">
+              <a href="https://t.me/BUNVEASNA168" target="_blank" rel="noopener noreferrer" class="btn btn-telegram btn-full" data-telegram-link="button">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M21.94 4.66a1.5 1.5 0 0 0-1.6-.25L2.76 11.4a1.45 1.45 0 0 0 .08 2.72l4.46 1.48 1.72 5.33a1.2 1.2 0 0 0 2.02.47l2.53-2.61 4.55 3.36a1.5 1.5 0 0 0 2.36-.91l2.8-14.95a1.5 1.5 0 0 0-1.34-1.63ZM9.9 15.17l-.84 3.19-.97-3.01 9.48-6.95-7.67 6.77Z" />
                 </svg>
-                ឆាតតាម Telegram (@BUNVEASNA168)
+                <span data-telegram-btn-text>ឆាតតាម Telegram (@BUNVEASNA168)</span>
               </a>
-              <a href="https://www.facebook.com/profile.php?id=100063744175092" target="_blank" rel="noopener noreferrer" class="btn btn-facebook btn-full">
+              <a href="https://www.facebook.com/profile.php?id=100063744175092" target="_blank" rel="noopener noreferrer" class="btn btn-facebook btn-full" data-facebook-link>
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M13.5 22v-8.2h2.76l.41-3.2H13.5V8.56c0-.93.26-1.56 1.59-1.56h1.7V4.14c-.29-.04-1.3-.14-2.48-.14-2.45 0-4.13 1.5-4.13 4.24v2.36H7.4v3.2h2.78V22h3.32Z" />
                 </svg>
@@ -393,13 +405,13 @@
         </a>
         <p>ផ្គត់ផ្គង់ផលិតផលការពារដំណាំ និងជីបំប៉នគុណភាពខ្ពស់ ដើម្បីទិន្នផលប្រសើរ និងកសិកម្មប្រកបដោយសុវត្ថិភាព។</p>
         <div class="footer-social">
-          <a href="https://www.facebook.com/profile.php?id=100063744175092" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="Facebook Page របស់ agrotechvita">
+          <a href="https://www.facebook.com/profile.php?id=100063744175092" target="_blank" rel="noopener noreferrer" class="footer-social-btn" data-facebook-link aria-label="Facebook Page របស់ agrotechvita">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M13.5 22v-8.2h2.76l.41-3.2H13.5V8.56c0-.93.26-1.56 1.59-1.56h1.7V4.14c-.29-.04-1.3-.14-2.48-.14-2.45 0-4.13 1.5-4.13 4.24v2.36H7.4v3.2h2.78V22h3.32Z" />
             </svg>
             Facebook Page
           </a>
-          <a href="https://t.me/BUNVEASNA168" target="_blank" rel="noopener noreferrer" class="footer-social-btn" aria-label="Telegram @BUNVEASNA168">
+          <a href="https://t.me/BUNVEASNA168" target="_blank" rel="noopener noreferrer" class="footer-social-btn" data-telegram-link="simple" aria-label="Telegram @BUNVEASNA168">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M21.94 4.66a1.5 1.5 0 0 0-1.6-.25L2.76 11.4a1.45 1.45 0 0 0 .08 2.72l4.46 1.48 1.72 5.33a1.2 1.2 0 0 0 2.02.47l2.53-2.61 4.55 3.36a1.5 1.5 0 0 0 2.36-.91l2.8-14.95a1.5 1.5 0 0 0-1.34-1.63ZM9.9 15.17l-.84 3.19-.97-3.01 9.48-6.95-7.67 6.77Z" />
             </svg>
@@ -428,7 +440,10 @@
 
     <div class="container footer-bottom">
       <p>© ២០២៦ agrotechvita។ រក្សាសិទ្ធិគ្រប់យ៉ាង។</p>
-      <p class="footer-note">សូមអានស្លាកណែនាំ និងប្រើប្រាស់ថ្នាំកសិកម្មដោយសុវត្ថិភាពជានិច្ច។</p>
+      <p class="footer-note">
+        សូមអានស្លាកណែនាំ និងប្រើប្រាស់ថ្នាំកសិកម្មដោយសុវត្ថិភាពជានិច្ច។ •
+        <a href="admin.html" class="footer-admin-link">គ្រប់គ្រង (Admin)</a>
+      </p>
     </div>
   </footer>
 
@@ -565,6 +580,7 @@
       target="_blank"
       rel="noopener noreferrer"
       class="facebook-fab"
+      data-facebook-link
       aria-label="បើក Facebook Page របស់ agrotechvita"
     >
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -578,6 +594,7 @@
       target="_blank"
       rel="noopener noreferrer"
       class="telegram-fab"
+      data-telegram-link="greeting"
       aria-label="ឆាតផ្ទាល់តាម Telegram @BUNVEASNA168"
     >
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

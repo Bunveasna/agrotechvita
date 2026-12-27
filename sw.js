@@ -1,4 +1,4 @@
-const CACHE_NAME = "agrotechvita-pwa-v14";
+const CACHE_NAME = "agrotechvita-pwa-v15";
 
 const CORE_ASSETS = [
   "./",
@@ -6,6 +6,7 @@ const CORE_ASSETS = [
   "./videos.html",
   "./styles.css",
   "./script.js",
+  "./data/site-data.json",
   "./manifest.webmanifest",
   "./assets/logo-agrotechvita.png",
   "./assets/hero-farm.jpg",
@@ -61,6 +62,7 @@ self.addEventListener("fetch", (event) => {
     url.pathname.endsWith(".html") ||
     url.pathname.endsWith(".css") ||
     url.pathname.endsWith(".js") ||
+    url.pathname.endsWith(".json") ||
     url.pathname.endsWith(".webmanifest") ||
     url.pathname === "/";
 
