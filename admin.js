@@ -33,7 +33,7 @@
   let hasUnsavedDraft = false;
   let searchFilter = "";
   let pendingUploadDataUrl = null;
-  let pendingUploadExt = "png";
+  let pendingUploadExt = "jpg";
 
   // DOM
   const statusDot = document.getElementById("statusDot");
@@ -61,12 +61,17 @@
   const editImageFile = document.getElementById("editImageFile");
   const editImagePath = document.getElementById("editImagePath");
   const editImageNote = document.getElementById("editImageNote");
+  const saveAndPublishProductBtn = document.getElementById("saveAndPublishProductBtn");
 
   const siteInfoForm = document.getElementById("siteInfoForm");
+  const saveAndPublishSiteBtn = document.getElementById("saveAndPublishSiteBtn");
   const topPublishBtn = document.getElementById("topPublishBtn");
   const publishNowBtn = document.getElementById("publishNowBtn");
+  const mobilePublishBar = document.getElementById("mobilePublishBar");
+  const mobilePublishBtn = document.getElementById("mobilePublishBtn");
   const saveGhConfigBtn = document.getElementById("saveGhConfigBtn");
   const clearGhTokenBtn = document.getElementById("clearGhTokenBtn");
+  const toggleTokenBtn = document.getElementById("toggleTokenBtn");
   const publishLog = document.getElementById("publishLog");
 
   const ghOwnerInput = document.getElementById("ghOwner");
@@ -120,28 +125,36 @@
     try {
       localStorage.setItem(DRAFT_KEY, JSON.stringify(state));
     } catch {
-      showToast("ទំហំទិន្នន័យលើសដែនកំណត់ Browser — សូមផ្សាយផ្ទាល់ទៅ GitHub ឬប្រើរូបភាពតូចជាងនេះ");
+      showToast("ទំហំទិន្នន័យធំ — សូមចុច «ផ្សាយផ្ទាល់» ដើម្បីរក្សាទុកឡើង GitHub ភ្លាម");
     }
     updateStatusUI();
   }
 
   function updateStatusUI() {
-    const token = getGhToken();
-    if (token) {
-      ghStatePill.textContent = "ភ្ជាប់ GitHub Token រួចរាល់ ✓";
+    const hasToken = Boolean(getGhToken());
+    if (hasToken) {
+      ghStatePill.textContent = "ភ្ជាប់ GitHub រួចរាល់ ✓";
       ghStatePill.classList.add("connected");
     } else {
-      ghStatePill.textContent = "មិនទាន់ភ្ជាប់ GitHub Token";
+      ghStatePill.textContent = "មិនទាន់ភ្ជាប់ GitHub";
       ghStatePill.classList.remove("connected");
+    }
+
+    if (saveAndPublishProductBtn) {
+      saveAndPublishProductBtn.classList.toggle("hidden", !hasToken);
+    }
+    if (saveAndPublishSiteBtn) {
+      saveAndPublishSiteBtn.classList.toggle("hidden", !hasToken);
     }
 
     if (hasUnsavedDraft) {
       statusDot.classList.add("draft");
-      statusText.textContent =
-        "មានការកែសម្រួលថ្មី (កំពុងបង្ហាញសាកល្បងលើម៉ាស៊ីនអ្នក) — ចុច «ផ្សាយផ្ទាល់លើ Website» ដើម្បីឱ្យអ្នកគ្រប់គ្នាឃើញ";
+      statusText.textContent = "មានការកែប្រែថ្មី — ចុច «ផ្សាយផ្ទាល់» ដើម្បី Update គេហទំព័រផ្លូវការ";
+      if (mobilePublishBar) mobilePublishBar.classList.remove("hidden");
     } else {
       statusDot.classList.remove("draft");
       statusText.textContent = "ទិន្នន័យផ្គូផ្គងជាមួយគេហទំព័រផ្លូវការរួចរាល់";
+      if (mobilePublishBar) mobilePublishBar.classList.add("hidden");
     }
   }
 
@@ -187,17 +200,16 @@
               <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" />
             </div>
             <div class="admin-prod-info">
-              <h4>${escapeHtml(item.name)}</h4>
+              <h4>#${idx + 1} ${escapeHtml(item.name)}</h4>
               <div class="admin-prod-meta">
                 <span class="admin-prod-badge">${escapeHtml(CATEGORY_LABELS[item.category] || item.category)}</span>
-                ${item.brand ? `<span>ម៉ាក៖ ${escapeHtml(item.brand)}</span>` : ""}
-                ${item.ingredient ? `<span>${escapeHtml(item.ingredient)}</span>` : ""}
+                ${item.brand ? `<span>${escapeHtml(item.brand)}</span>` : ""}
                 <span><strong>${priceLabel}</strong>${item.unit ? ` / ${escapeHtml(item.unit)}` : ""}</span>
               </div>
             </div>
             <div class="admin-row-actions">
-              <button type="button" class="icon-square-btn" data-move-up="${idx}" title="រំកិលឡើងលើ" ${idx === 0 ? "disabled" : ""}>↑</button>
-              <button type="button" class="icon-square-btn" data-move-down="${idx}" title="រំកិលចុះក្រោម" ${idx === state.products.length - 1 ? "disabled" : ""}>↓</button>
+              <button type="button" class="icon-square-btn" data-move-up="${idx}" title="រំកិលឡើងលើ" aria-label="រំកិលឡើងលើ" ${idx === 0 ? "disabled" : ""}>↑</button>
+              <button type="button" class="icon-square-btn" data-move-down="${idx}" title="រំកិលចុះក្រោម" aria-label="រំកិលចុះក្រោម" ${idx === state.products.length - 1 ? "disabled" : ""}>↓</button>
               <button type="button" class="btn btn-secondary btn-sm" data-edit-idx="${idx}">កែសម្រួល</button>
               <button type="button" class="btn btn-danger-outline btn-sm" data-delete-idx="${idx}">លុប</button>
             </div>
@@ -223,18 +235,19 @@
 
   function openProductEditor(index = -1) {
     pendingUploadDataUrl = null;
-    pendingUploadExt = "png";
+    pendingUploadExt = "jpg";
     editImageFile.value = "";
     editProductIndex.value = String(index);
 
     if (index >= 0 && state.products[index]) {
       const p = state.products[index];
-      editorModalTitle.textContent = `កែសម្រួលផលិតផល៖ ${p.name}`;
+      editorModalTitle.textContent = `កែផលិតផល៖ ${p.name}`;
       editorImgPreview.src = p.image || "assets/products/bull-star-25ec.png";
       editImagePath.value = p.image && !p.image.startsWith("data:") ? p.image : "";
-      editImageNote.textContent = p.image && p.image.startsWith("data:")
-        ? "បានជ្រើសរូបភាពថ្មីរួចរាល់ (នឹង Upload ពេលផ្សាយផ្ទាល់)"
-        : "គាំទ្រ PNG / JPG (បង្រួមទំហំដោយស្វ័យប្រវត្តិឱ្យផ្ទុកលឿន)";
+      editImageNote.textContent =
+        p.image && p.image.startsWith("data:")
+          ? "បានជ្រើសរូបភាពថ្មីរួចរាល់ (នឹង Upload ពេលផ្សាយផ្ទាល់)"
+          : "ចុចប៊ូតុងខាងលើដើម្បីប្តូររូបភាពពីទូរស័ព្ទ";
       document.getElementById("editName").value = p.name || "";
       document.getElementById("editCategory").value = p.category || "insecticide";
       document.getElementById("editBrand").value = p.brand || "";
@@ -253,19 +266,38 @@
       productEditorForm.reset();
       editorImgPreview.src = "assets/icons/icon-192.png";
       editImagePath.value = "";
-      editImageNote.textContent = "សូមជ្រើសរើសរូបភាពផលិតផល (PNG ឬ JPG)";
+      editImageNote.textContent = "ជ្រើសរូប ឬថតរូបផលិតផលពីទូរស័ព្ទ (បង្រួមស្វ័យប្រវត្តិ)";
       document.getElementById("editUnit").value = "ដប";
       document.getElementById("editSafety").value =
         "អនុញ្ញាតដោយក្រសួងកសិកម្ម។ សូមរក្សាទុកដាក់ឱ្យផុតពីដៃក្មេង និងពាក់ឧបករណ៍ការពារពេលប្រើប្រាស់។";
     }
 
+    updateStatusUI();
     productEditorModal.classList.remove("hidden");
     document.body.style.overflow = "hidden";
+    const scrollBox = productEditorModal.querySelector(".editor-modal-scroll");
+    if (scrollBox) scrollBox.scrollTop = 0;
   }
 
   function closeProductEditor() {
     productEditorModal.classList.add("hidden");
     document.body.style.overflow = "";
+  }
+
+  function canvasHasTransparency(ctx, w, h) {
+    try {
+      const step = Math.max(1, Math.floor(Math.min(w, h) / 40));
+      const data = ctx.getImageData(0, 0, w, h).data;
+      for (let y = 0; y < h; y += step) {
+        for (let x = 0; x < w; x += step) {
+          const alpha = data[(y * w + x) * 4 + 3];
+          if (alpha < 245) return true;
+        }
+      }
+    } catch {
+      return false;
+    }
+    return false;
   }
 
   function resizeImageFile(file) {
@@ -276,7 +308,8 @@
         const img = new Image();
         img.onerror = () => reject(new Error("ឯកសារមិនមែនជារូបភាពត្រឹមត្រូវទេ"));
         img.onload = () => {
-          const maxDim = 900;
+          // Optimize for mobile storage & fast loading
+          const maxDim = 760;
           const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
           const w = Math.max(1, Math.round(img.width * scale));
           const h = Math.max(1, Math.round(img.height * scale));
@@ -286,15 +319,102 @@
           const ctx = canvas.getContext("2d");
           ctx.drawImage(img, 0, 0, w, h);
 
-          const isPng = file.type === "image/png" || file.name.toLowerCase().endsWith(".png");
-          const mime = isPng ? "image/png" : "image/jpeg";
-          const dataUrl = isPng ? canvas.toDataURL("image/png") : canvas.toDataURL("image/jpeg", 0.86);
-          resolve({ dataUrl, ext: isPng ? "png" : "jpg", width: w, height: h });
+          // Keep PNG only when image genuinely has transparency; use compact JPEG for opaque camera photos
+          const hasAlpha = canvasHasTransparency(ctx, w, h);
+          let dataUrl;
+          let ext;
+          if (hasAlpha) {
+            dataUrl = canvas.toDataURL("image/png");
+            ext = "png";
+          } else {
+            // Paint crisp white behind opaque photos before JPEG encoding
+            const jpgCanvas = document.createElement("canvas");
+            jpgCanvas.width = w;
+            jpgCanvas.height = h;
+            const jctx = jpgCanvas.getContext("2d");
+            jctx.fillStyle = "#ffffff";
+            jctx.fillRect(0, 0, w, h);
+            jctx.drawImage(canvas, 0, 0);
+            dataUrl = jpgCanvas.toDataURL("image/jpeg", 0.82);
+            ext = "jpg";
+          }
+
+          const approxKb = Math.round((dataUrl.length * 0.75) / 1024);
+          resolve({ dataUrl, ext, width: w, height: h, approxKb });
         };
         img.src = reader.result;
       };
       reader.readAsDataURL(file);
     });
+  }
+
+  function saveProductFromForm() {
+    const idx = Number(editProductIndex.value);
+    const name = document.getElementById("editName").value.trim();
+    const summary = document.getElementById("editSummary").value.trim();
+    if (!name || !summary) {
+      showToast("សូមបំពេញឈ្មោះផលិតផល និងការពិពណ៌នាសង្ខេប");
+      return false;
+    }
+
+    const rawPrice = document.getElementById("editPrice").value.trim();
+    const parsedPrice = rawPrice ? Number(rawPrice) : null;
+    const existingImage =
+      idx >= 0 && state.products[idx] ? state.products[idx].image : "assets/icons/icon-192.png";
+    const imageVal = pendingUploadDataUrl || editImagePath.value.trim() || existingImage;
+
+    const record = {
+      id:
+        idx >= 0 && state.products[idx]
+          ? state.products[idx].id
+          : `${slugify(name)}-${Date.now().toString(36)}`,
+      name,
+      category: document.getElementById("editCategory").value,
+      brand: document.getElementById("editBrand").value.trim(),
+      ingredient: document.getElementById("editIngredient").value.trim(),
+      unit: document.getElementById("editUnit").value.trim() || "ដប",
+      registration: document.getElementById("editRegistration").value.trim(),
+      price: parsedPrice && !Number.isNaN(parsedPrice) && parsedPrice > 0 ? parsedPrice : null,
+      image: imageVal,
+      videoUrl: document.getElementById("editVideoUrl").value.trim(),
+      summary,
+      crops: document.getElementById("editCrops").value.trim(),
+      targets: document.getElementById("editTargets").value.trim(),
+      dosage: document.getElementById("editDosage").value.trim(),
+      safety: document.getElementById("editSafety").value.trim(),
+    };
+
+    if (idx >= 0) {
+      state.products[idx] = record;
+      showToast(`បានកែសម្រួល «${record.name}»`);
+    } else {
+      state.products.unshift(record);
+      showToast(`បានបន្ថែម «${record.name}» នៅក្រឡោនទី ១`);
+    }
+
+    saveDraft();
+    renderProductList();
+    closeProductEditor();
+    return true;
+  }
+
+  function saveSiteInfoFromForm() {
+    state.site = {
+      ...state.site,
+      heroPill: document.getElementById("siteHeroPill").value.trim(),
+      heroTitle: document.getElementById("siteHeroTitle").value.trim(),
+      heroDesc: document.getElementById("siteHeroDesc").value.trim(),
+      aboutYears: document.getElementById("siteAboutYears").value.trim(),
+      aboutTitle: document.getElementById("siteAboutTitle").value.trim(),
+      aboutDesc: document.getElementById("siteAboutDesc").value.trim(),
+      telegramUsername: document.getElementById("siteTelegram").value.trim().replace(/^@+/, ""),
+      phone: document.getElementById("sitePhone").value.trim(),
+      facebookUrl: document.getElementById("siteFacebook").value.trim(),
+      location: document.getElementById("siteLocation").value.trim(),
+      workingHours: document.getElementById("siteWorkingHours").value.trim(),
+    };
+    saveDraft();
+    showToast("បានរក្សាទុកព័ត៌មានគេហទំព័ររួចរាល់");
   }
 
   // GitHub Config & Publish
@@ -355,7 +475,9 @@
 
   async function getFileShaIfExists(owner, repo, branch, filePath) {
     try {
-      const data = await githubApi(`/repos/${owner}/${repo}/contents/${filePath}?ref=${encodeURIComponent(branch)}`);
+      const data = await githubApi(
+        `/repos/${owner}/${repo}/contents/${filePath}?ref=${encodeURIComponent(branch)}`
+      );
       return data.sha || null;
     } catch {
       return null;
@@ -377,8 +499,11 @@
     const token = getGhToken();
     if (!token) {
       switchTab("publishPanel");
-      setPublishLog("សូមបញ្ចូល GitHub Token ខាងលើ រួចចុច «រក្សាទុក & សាកល្បងភ្ជាប់» មុននឹងផ្សាយផ្ទាល់។", "error");
-      showToast("សូមបញ្ចូល GitHub Token ដើម្បីផ្សាយផ្ទាល់");
+      setPublishLog(
+        "សូម Paste GitHub Token លើឧបករណ៍នេះជាមុនសិន រួចចុច «រក្សាទុក & សាកល្បងភ្ជាប់» ដើម្បីផ្សាយផ្ទាល់។",
+        "error"
+      );
+      showToast("សូមភ្ជាប់ GitHub Token លើទូរស័ព្ទនេះម្តងសិន");
       ghTokenInput.focus();
       return;
     }
@@ -389,11 +514,11 @@
 
     topPublishBtn.disabled = true;
     publishNowBtn.disabled = true;
+    if (mobilePublishBtn) mobilePublishBtn.disabled = true;
     switchTab("publishPanel");
     setPublishLog("កំពុងផ្សាយផ្ទាល់ទិន្នន័យ និងរូបភាពថ្មីទៅ GitHub...", "");
 
     try {
-      // 1. Upload any newly attached data:image/... product photos first
       for (let i = 0; i < state.products.length; i++) {
         const prod = state.products[i];
         if (prod.image && prod.image.startsWith("data:image/")) {
@@ -403,13 +528,12 @@
           const base64Body = match[2];
           const filename = `${slugify(prod.id || prod.name)}-${Date.now()}.${ext}`;
           const repoImgPath = `assets/products/${filename}`;
-          setPublishLog(`កំពុង Upload រូបភាពផលិតផល៖ ${prod.name}...`, "");
+          setPublishLog(`កំពុង Upload រូបភាព៖ ${prod.name}...`, "");
           await putGitHubFile(owner, repo, branch, repoImgPath, base64Body, `Upload product image: ${filename}`);
           prod.image = repoImgPath;
         }
       }
 
-      // 2. Commit data/site-data.json
       setPublishLog("កំពុងរក្សាទុក data/site-data.json ទៅលើ GitHub...", "");
       const jsonText = JSON.stringify(state, null, 2) + "\n";
       await putGitHubFile(
@@ -421,7 +545,6 @@
         "Update agrotechvita products and site info via Admin Panel"
       );
 
-      // 3. Clear local draft since live repo now matches
       hasUnsavedDraft = false;
       try {
         localStorage.removeItem(DRAFT_KEY);
@@ -433,16 +556,17 @@
 
       const liveUrl = `https://${owner.toLowerCase()}.github.io/${repo}/`;
       setPublishLog(
-        `ជោគជ័យ! បានផ្សាយផ្ទាល់ទៅ GitHub រួចរាល់ — គេហទំព័រ ${liveUrl} នឹង Update ក្នុងរយៈពេល ៣០–៦០ វិនាទី។`,
+        `ជោគជ័យ! បានផ្សាយផ្ទាល់រួចរាល់ — គេហទំព័រ ${liveUrl} នឹង Update ក្នុងរយៈពេល ៣០–៦០ វិនាទី។`,
         "success"
       );
-      showToast("ផ្សាយផ្ទាល់ទៅ GitHub ដោយជោគជ័យ!");
+      showToast("ផ្សាយផ្ទាល់ទៅគេហទំព័រផ្លូវការដោយជោគជ័យ!");
     } catch (err) {
       setPublishLog(`បរាជ័យក្នុងការផ្សាយផ្ទាល់៖ ${err.message}`, "error");
       showToast("ផ្សាយផ្ទាល់មិនបានសម្រេច សូមពិនិត្យ GitHub Token");
     } finally {
       topPublishBtn.disabled = false;
       publishNowBtn.disabled = false;
+      if (mobilePublishBtn) mobilePublishBtn.disabled = false;
     }
   }
 
@@ -461,6 +585,10 @@
   tabButtons.forEach((btn) => {
     btn.addEventListener("click", () => switchTab(btn.dataset.panel));
   });
+
+  if (ghStatePill) {
+    ghStatePill.addEventListener("click", () => switchTab("publishPanel"));
+  }
 
   adminProductSearch.addEventListener("input", (e) => {
     searchFilter = e.target.value;
@@ -482,7 +610,7 @@
         [state.products[idx - 1], state.products[idx]] = [state.products[idx], state.products[idx - 1]];
         saveDraft();
         renderProductList();
-        showToast("បានផ្លាស់ប្តូរលំដាប់ផលិតផល");
+        showToast("បានរំកិលលំដាប់ឡើងលើ");
       }
       return;
     }
@@ -494,7 +622,7 @@
         [state.products[idx + 1], state.products[idx]] = [state.products[idx], state.products[idx + 1]];
         saveDraft();
         renderProductList();
-        showToast("បានផ្លាស់ប្តូរលំដាប់ផលិតផល");
+        showToast("បានរំកិលលំដាប់ចុះក្រោម");
       }
       return;
     }
@@ -528,7 +656,7 @@
       pendingUploadDataUrl = result.dataUrl;
       pendingUploadExt = result.ext;
       editorImgPreview.src = result.dataUrl;
-      editImageNote.textContent = `រួចរាល់ (${result.width}×${result.height}px • ${result.ext.toUpperCase()})`;
+      editImageNote.textContent = `រួចរាល់ (${result.width}×${result.height}px • ~${result.approxKb} KB)`;
     } catch (err) {
       editImageNote.textContent = err.message;
       showToast(err.message);
@@ -545,69 +673,36 @@
 
   productEditorForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    const idx = Number(editProductIndex.value);
-    const name = document.getElementById("editName").value.trim();
-    const summary = document.getElementById("editSummary").value.trim();
-    if (!name || !summary) {
-      showToast("សូមបំពេញឈ្មោះផលិតផល និងការពិពណ៌នាសង្ខេប");
-      return;
-    }
-
-    const rawPrice = document.getElementById("editPrice").value.trim();
-    const parsedPrice = rawPrice ? Number(rawPrice) : null;
-    const existingImage = idx >= 0 && state.products[idx] ? state.products[idx].image : "assets/icons/icon-192.png";
-    const imageVal = pendingUploadDataUrl || editImagePath.value.trim() || existingImage;
-
-    const record = {
-      id: idx >= 0 && state.products[idx] ? state.products[idx].id : `${slugify(name)}-${Date.now().toString(36)}`,
-      name,
-      category: document.getElementById("editCategory").value,
-      brand: document.getElementById("editBrand").value.trim(),
-      ingredient: document.getElementById("editIngredient").value.trim(),
-      unit: document.getElementById("editUnit").value.trim() || "ដប",
-      registration: document.getElementById("editRegistration").value.trim(),
-      price: parsedPrice && !Number.isNaN(parsedPrice) && parsedPrice > 0 ? parsedPrice : null,
-      image: imageVal,
-      videoUrl: document.getElementById("editVideoUrl").value.trim(),
-      summary,
-      crops: document.getElementById("editCrops").value.trim(),
-      targets: document.getElementById("editTargets").value.trim(),
-      dosage: document.getElementById("editDosage").value.trim(),
-      safety: document.getElementById("editSafety").value.trim(),
-    };
-
-    if (idx >= 0) {
-      state.products[idx] = record;
-      showToast(`បានកែសម្រួល «${record.name}»`);
-    } else {
-      state.products.unshift(record);
-      showToast(`បានបន្ថែម «${record.name}» នៅក្រឡោនទី ១`);
-    }
-
-    saveDraft();
-    renderProductList();
-    closeProductEditor();
+    saveProductFromForm();
   });
+
+  if (saveAndPublishProductBtn) {
+    saveAndPublishProductBtn.addEventListener("click", () => {
+      if (saveProductFromForm()) {
+        publishToGitHub();
+      }
+    });
+  }
 
   siteInfoForm.addEventListener("submit", (e) => {
     e.preventDefault();
-    state.site = {
-      ...state.site,
-      heroPill: document.getElementById("siteHeroPill").value.trim(),
-      heroTitle: document.getElementById("siteHeroTitle").value.trim(),
-      heroDesc: document.getElementById("siteHeroDesc").value.trim(),
-      aboutYears: document.getElementById("siteAboutYears").value.trim(),
-      aboutTitle: document.getElementById("siteAboutTitle").value.trim(),
-      aboutDesc: document.getElementById("siteAboutDesc").value.trim(),
-      telegramUsername: document.getElementById("siteTelegram").value.trim().replace(/^@+/, ""),
-      phone: document.getElementById("sitePhone").value.trim(),
-      facebookUrl: document.getElementById("siteFacebook").value.trim(),
-      location: document.getElementById("siteLocation").value.trim(),
-      workingHours: document.getElementById("siteWorkingHours").value.trim(),
-    };
-    saveDraft();
-    showToast("បានរក្សាទុកព័ត៌មានគេហទំព័រ (អាចមើលសាកល្បងលើទំព័រដើមភ្លាម)");
+    saveSiteInfoFromForm();
   });
+
+  if (saveAndPublishSiteBtn) {
+    saveAndPublishSiteBtn.addEventListener("click", () => {
+      saveSiteInfoFromForm();
+      publishToGitHub();
+    });
+  }
+
+  if (toggleTokenBtn) {
+    toggleTokenBtn.addEventListener("click", () => {
+      const isPassword = ghTokenInput.type === "password";
+      ghTokenInput.type = isPassword ? "text" : "password";
+      toggleTokenBtn.textContent = isPassword ? "លាក់" : "បង្ហាញ";
+    });
+  }
 
   saveGhConfigBtn.addEventListener("click", async () => {
     const owner = ghOwnerInput.value.trim() || "Bunveasna";
@@ -632,7 +727,7 @@
       const canPush = repoInfo.permissions ? repoInfo.permissions.push : true;
       setPublishLog(
         canPush
-          ? `ភ្ជាប់ទៅ ${repoInfo.full_name} បានជោគជ័យ! អ្នកអាចចុច «ផ្សាយផ្ទាល់លើ Website ឥឡូវនេះ» បានភ្លាម។`
+          ? `ភ្ជាប់ទៅ ${repoInfo.full_name} បានជោគជ័យ! ឥឡូវអ្នកអាចកែ និងផ្សាយផ្ទាល់ពីទូរស័ព្ទនេះបានភ្លាម។`
           : `ភ្ជាប់បាន ប៉ុន្តែ Token នេះគ្មានសិទ្ធិ Write លើ ${repoInfo.full_name} ទេ — សូមបើក Contents: Read and write។`,
         canPush ? "success" : "error"
       );
@@ -646,12 +741,13 @@
     localStorage.removeItem(GH_TOKEN_KEY);
     ghTokenInput.value = "";
     updateStatusUI();
-    setPublishLog("បានលុប GitHub Token ចេញពី Browser នេះរួចរាល់។", "");
+    setPublishLog("បានលុប GitHub Token ចេញពីឧបករណ៍នេះរួចរាល់។", "");
     showToast("បានលុប GitHub Token");
   });
 
   topPublishBtn.addEventListener("click", publishToGitHub);
   publishNowBtn.addEventListener("click", publishToGitHub);
+  if (mobilePublishBtn) mobilePublishBtn.addEventListener("click", publishToGitHub);
 
   exportJsonBtn.addEventListener("click", () => {
     const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json;charset=utf-8" });
@@ -691,7 +787,7 @@
   });
 
   resetDraftBtn.addEventListener("click", async () => {
-    if (!window.confirm("តើអ្នកចង់លុបការកែសាកល្បងក្នុង Browser នេះ ហើយផ្ទុកទិន្នន័យផ្លូវការឡើងវិញទេ?")) return;
+    if (!window.confirm("តើអ្នកចង់លុបការកែសាកល្បងក្នុងឧបករណ៍នេះ ហើយផ្ទុកទិន្នន័យផ្លូវការឡើងវិញទេ?")) return;
     localStorage.removeItem(DRAFT_KEY);
     hasUnsavedDraft = false;
     await initData();
@@ -705,7 +801,6 @@
   });
 
   async function initData() {
-    // Load live data/site-data.json first
     try {
       const res = await fetch(`./data/site-data.json?t=${Date.now()}`, { cache: "no-store" });
       if (res.ok) {
@@ -717,7 +812,6 @@
       // ignore
     }
 
-    // Overlay unsaved local draft if present
     try {
       const draftRaw = localStorage.getItem(DRAFT_KEY);
       if (draftRaw) {

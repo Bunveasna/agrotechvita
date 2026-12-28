@@ -5,8 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#0F4D8B" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="agrotechvita Admin" />
   <title>គ្រប់គ្រងគេហទំព័រ (Admin) | agrotechvita</title>
   <link rel="icon" type="image/png" href="assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -21,20 +24,20 @@
         <a href="index.html" class="brand" aria-label="ត្រឡប់ទៅគេហទំព័រ agrotechvita">
           <img src="assets/logo-agrotechvita.png" alt="agrotechvita" class="brand-logo" />
         </a>
-        <span class="admin-pill">ផ្ទាំងគ្រប់គ្រង Admin</span>
+        <span class="admin-pill">Admin</span>
       </div>
 
       <div class="admin-header-actions">
-        <a href="index.html" class="btn btn-secondary btn-sm">
-          ← មើលគេហទំព័រ
+        <a href="index.html" class="btn btn-secondary btn-sm admin-view-btn">
+          ← មើលវេបសាយ
         </a>
         <button type="button" class="btn btn-primary btn-sm" id="topPublishBtn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
             <polyline points="17 8 12 3 7 8" />
             <line x1="12" y1="3" x2="12" y2="15" />
           </svg>
-          ផ្សាយផ្ទាល់លើ Website
+          <span>ផ្សាយផ្ទាល់</span>
         </button>
       </div>
     </div>
@@ -48,7 +51,7 @@
         <span id="statusText">ទិន្នន័យកំពុងផ្គូផ្គងជាមួយគេហទំព័រផ្លូវការ</span>
       </div>
       <div class="status-right">
-        <span class="gh-state-pill" id="ghStatePill">មិនទាន់ភ្ជាប់ GitHub Token</span>
+        <button type="button" class="gh-state-pill" id="ghStatePill" title="ចុចដើម្បីភ្ជាប់ GitHub Token">មិនទាន់ភ្ជាប់ GitHub</button>
       </div>
     </div>
 
@@ -59,15 +62,15 @@
         <strong id="statTotalProducts">7</strong>
       </div>
       <div class="stat-box">
-        <span>ថ្នាំសម្លាប់សត្វល្អិត</span>
+        <span>សត្វល្អិត</span>
         <strong id="statInsecticide">3</strong>
       </div>
       <div class="stat-box">
-        <span>ថ្នាំកំចាត់ស្មៅ</span>
+        <span>កំចាត់ស្មៅ</span>
         <strong id="statHerbicide">4</strong>
       </div>
       <div class="stat-box">
-        <span>ផ្សិត និងជីបំប៉ន</span>
+        <span>ផ្សិត / ជី</span>
         <strong id="statOther">0</strong>
       </div>
     </section>
@@ -75,13 +78,13 @@
     <!-- Admin Navigation Tabs -->
     <div class="admin-tabs" role="tablist" aria-label="ផ្នែកគ្រប់គ្រង">
       <button type="button" class="admin-tab-btn active" data-panel="productsPanel" role="tab" aria-selected="true">
-        ១. គ្រប់គ្រងផលិតផល
+        ផលិតផល
       </button>
       <button type="button" class="admin-tab-btn" data-panel="siteInfoPanel" role="tab" aria-selected="false">
-        ២. កែព័ត៌មានគេហទំព័រ
+        ព័ត៌មានវេបសាយ
       </button>
       <button type="button" class="admin-tab-btn" data-panel="publishPanel" role="tab" aria-selected="false">
-        ៣. ភ្ជាប់ GitHub &amp; ផ្សាយផ្ទាល់
+        ភ្ជាប់ GitHub
       </button>
     </div>
 
@@ -93,10 +96,10 @@
             <circle cx="11" cy="11" r="8" />
             <path d="m21 21-4.3-4.3" />
           </svg>
-          <input type="search" id="adminProductSearch" placeholder="ស្វែងរកផលិតផលដើម្បីកែសម្រួល..." aria-label="ស្វែងរកផលិតផល" />
+          <input type="search" id="adminProductSearch" placeholder="ស្វែងរកផលិតផល..." aria-label="ស្វែងរកផលិតផល" />
         </div>
 
-        <button type="button" class="btn btn-primary" id="addProductBtn">
+        <button type="button" class="btn btn-primary add-prod-btn" id="addProductBtn">
           + បន្ថែមផលិតផលថ្មី
         </button>
       </div>
@@ -152,7 +155,7 @@
             </div>
             <div class="form-group">
               <label for="sitePhone">លេខទូរស័ព្ទ (បើចង់បង្ហាញលើគេហទំព័រ)</label>
-              <input type="text" id="sitePhone" placeholder="ឧ. 012 345 678 (ទុកទទេបើមិនបង្ហាញ)" />
+              <input type="tel" id="sitePhone" placeholder="ឧ. 012 345 678 (ទុកទទេបើមិនបង្ហាញ)" />
             </div>
           </div>
           <div class="form-group">
@@ -172,7 +175,8 @@
         </div>
 
         <div class="admin-form-footer">
-          <button type="submit" class="btn btn-primary">រក្សាទុកព័ត៌មាន (មើលសាកល្បងភ្លាម)</button>
+          <button type="submit" class="btn btn-primary">រក្សាទុកព័ត៌មាន</button>
+          <button type="button" class="btn btn-telegram hidden" id="saveAndPublishSiteBtn">រក្សាទុក &amp; ផ្សាយផ្ទាល់ភ្លាម</button>
           <a href="index.html" class="btn btn-secondary">បើកមើលទំព័រដើម</a>
         </div>
       </form>
@@ -182,10 +186,10 @@
     <section class="admin-panel hidden" id="publishPanel">
       <div class="publish-grid">
         <div class="admin-card">
-          <h3>ភ្ជាប់ GitHub ដើម្បីផ្សាយផ្ទាល់ឱ្យអ្នកគ្រប់គ្នាមើលឃើញ</h3>
+          <h3>ភ្ជាប់ GitHub ដើម្បីកែ និងផ្សាយផ្ទាល់ពីទូរស័ព្ទ / កុំព្យូទ័រ</h3>
           <p class="card-desc">
-            ការកែសម្រួលនៅលើផ្ទាំងនេះត្រូវបានរក្សាទុកសាកល្បងលើម៉ាស៊ីនអ្នកជាមុនសិន។ ដើម្បីឱ្យអតិថិជនលើទូរស័ព្ទ និងកុំព្យូទ័រទាំងអស់ឃើញការផ្លាស់ប្តូរលើ
-            <strong>https://bunveasna.github.io/agrotechvita/</strong> សូមបញ្ចូល GitHub Token របស់អ្នកតែម្តងគត់ (រក្សាទុកសុវត្ថិភាពតែក្នុង Browser របស់អ្នក)៖
+            ដើម្បីអាចបន្ថែម ឬកែផលិតផលពី<strong>ទូរស័ព្ទរបស់អ្នក</strong> ហើយឱ្យអតិថិជនគ្រប់គ្នាឃើញភ្លាមលើ
+            <strong>https://bunveasna.github.io/agrotechvita/</strong> សូម Paste <strong>GitHub Token</strong> របស់អ្នកតែម្តងគត់លើទូរស័ព្ទនេះ៖
           </p>
 
           <div class="form-row">
@@ -206,7 +210,10 @@
             </div>
             <div class="form-group">
               <label for="ghToken">GitHub Personal Access Token</label>
-              <input type="password" id="ghToken" placeholder="github_pat_..." autocomplete="off" />
+              <div class="token-input-wrap">
+                <input type="password" id="ghToken" placeholder="github_pat_..." autocomplete="off" />
+                <button type="button" class="token-toggle-btn" id="toggleTokenBtn" aria-label="បង្ហាញ ឬលាក់ Token">បង្ហាញ</button>
+              </div>
             </div>
           </div>
 
@@ -220,26 +227,26 @@
         </div>
 
         <div class="admin-card">
-          <h3>របៀបបង្កើត GitHub Token (៣០ វិនាទី)</h3>
+          <h3>របៀបប្រើលើទូរស័ព្ទ (iPhone / Android)</h3>
           <ol class="guide-steps">
-            <li>
-              ចូលទៅ
-              <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" class="contact-link">GitHub Fine-grained Token</a>
-            </li>
-            <li>ដាក់ឈ្មោះ Token៖ <strong>agrotechvita-admin</strong></li>
-            <li>ត្រង់ <strong>Repository access</strong> → ជ្រើស <strong>Only select repositories</strong> → រើស <strong>agrotechvita</strong></li>
-            <li>ត្រង់ <strong>Repository permissions → Contents</strong> → ប្តូរទៅ <strong>Read and write</strong></li>
-            <li>ចុច <strong>Generate token</strong> រួច Copy កូដមក Paste ក្នុងប្រអប់ខាងឆ្វេង។</li>
+            <li>បើក Link <strong>https://bunveasna.github.io/agrotechvita/admin.html</strong> លើទូរស័ព្ទ (ហើយអាច Add to Home Screen ទុកជា Admin App ដាច់ដោយឡែក)។</li>
+            <li>Paste កូដ <strong>GitHub Token</strong> របស់អ្នកចូលប្រអប់ខាងលើ ហើយចុច <strong>«រក្សាទុក &amp; សាកល្បងភ្ជាប់»</strong> (ធ្វើតែម្តងគត់លើទូរស័ព្ទនីមួយៗ)។</li>
+            <li>រាល់ពេលកែ ឬបន្ថែមផលិតផល អាចថតរូប ឬជ្រើសរូបពីទូរស័ព្ទ រួចចុច <strong>«រក្សាទុក &amp; ផ្សាយផ្ទាល់»</strong> តែម្តងគត់!</li>
           </ol>
+
+          <p class="card-desc" style="margin-top: 0.9rem;">
+            បើមិនទាន់មាន Token៖
+            <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer" class="contact-link">ចុចទីនេះដើម្បីបង្កើត GitHub Token</a>
+            (ជ្រើស Repository `agrotechvita` → `Contents: Read and write`)។
+          </p>
 
           <hr class="admin-divider" />
 
           <h4>រក្សាទុក Backup / ទាញយកទិន្នន័យ</h4>
-          <p class="card-desc">អ្នកក៏អាចទាញយកឯកសារ <code>site-data.json</code> ទុកជា Backup ឬលុបការកែបណ្តោះអាសន្នត្រឡប់ទៅដូចដើមវិញបាន។</p>
           <div class="backup-btn-row">
-            <button type="button" class="btn btn-secondary btn-sm" id="exportJsonBtn">ទាញយក site-data.json</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="exportJsonBtn">ទាញយក JSON</button>
             <label class="btn btn-secondary btn-sm file-btn-label">
-              នាំចូល site-data.json
+              នាំចូល JSON
               <input type="file" id="importJsonInput" accept="application/json,.json" hidden />
             </label>
             <button type="button" class="btn btn-danger-outline btn-sm" id="resetDraftBtn">លុបការកែសាកល្បង</button>
@@ -249,107 +256,121 @@
     </section>
   </main>
 
-  <!-- Add / Edit Product Modal -->
+  <!-- Mobile Sticky Floating Publish Bar (appears when unsaved changes exist) -->
+  <div class="mobile-publish-bar hidden" id="mobilePublishBar">
+    <div class="mobile-publish-text">
+      <strong>មានការកែប្រែថ្មីមិនទាន់ផ្សាយ</strong>
+      <span>ចុចផ្សាយផ្ទាល់ដើម្បី Update គេហទំព័រ</span>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm" id="mobilePublishBtn">↑ ផ្សាយផ្ទាល់</button>
+  </div>
+
+  <!-- Add / Edit Product Modal (Full-screen mobile sheet on phones) -->
   <div class="modal-backdrop hidden" id="productEditorModal" role="dialog" aria-modal="true" aria-labelledby="editorModalTitle">
     <div class="modal-card editor-modal-card">
-      <button type="button" class="modal-close" id="closeEditorModalBtn" aria-label="បិទផ្ទាំងកែផលិតផល">✕</button>
-      <h3 id="editorModalTitle" class="editor-title">បន្ថែមផលិតផលថ្មី</h3>
+      <div class="editor-modal-header">
+        <h3 id="editorModalTitle" class="editor-title">បន្ថែមផលិតផលថ្មី</h3>
+        <button type="button" class="modal-close editor-close-btn" id="closeEditorModalBtn" aria-label="បិទផ្ទាំងកែផលិតផល">✕</button>
+      </div>
 
-      <form id="productEditorForm">
-        <input type="hidden" id="editProductIndex" value="-1" />
+      <form id="productEditorForm" class="editor-form">
+        <div class="editor-modal-scroll">
+          <input type="hidden" id="editProductIndex" value="-1" />
 
-        <div class="image-upload-row">
-          <div class="editor-image-preview">
-            <img id="editorImgPreview" src="assets/products/bull-star-25ec.png" alt="រូបភាពផលិតផល" />
+          <div class="image-upload-row">
+            <div class="editor-image-preview">
+              <img id="editorImgPreview" src="assets/products/bull-star-25ec.png" alt="រូបភាពផលិតផល" />
+            </div>
+            <div class="image-upload-controls">
+              <label class="btn btn-primary btn-sm file-btn-label">
+                ជ្រើសរូប / ថតរូបផលិតផល
+                <input type="file" id="editImageFile" accept="image/*" hidden />
+              </label>
+              <small id="editImageNote">គាំទ្រ PNG / JPG (បង្រួមទំហំស្វ័យប្រវត្តិសម្រាប់ទូរស័ព្ទ)</small>
+              <input type="text" id="editImagePath" placeholder="ឬផ្លូវរូបភាព ឧ. assets/products/..." />
+            </div>
           </div>
-          <div class="image-upload-controls">
-            <label class="btn btn-secondary btn-sm file-btn-label">
-              ជ្រើសរើសរូបភាពផលិតផលពីម៉ាស៊ីន / ទូរស័ព្ទ
-              <input type="file" id="editImageFile" accept="image/*" hidden />
-            </label>
-            <small id="editImageNote">គាំទ្រ PNG / JPG (បង្រួមទំហំដោយស្វ័យប្រវត្តិឱ្យផ្ទុកលឿន)</small>
-            <input type="text" id="editImagePath" placeholder="ឬបញ្ចូលផ្លូវរូបភាព ឧ. assets/products/..." />
-          </div>
-        </div>
 
-        <div class="form-row">
-          <div class="form-group">
-            <label for="editName">ឈ្មោះផលិតផល *</label>
-            <input type="text" id="editName" placeholder="ឧ. ប៊ូលស្តារ 25EC (BULL STAR 25EC)" required />
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editName">ឈ្មោះផលិតផល *</label>
+              <input type="text" id="editName" placeholder="ឧ. ប៊ូលស្តារ 25EC (BULL STAR 25EC)" required />
+            </div>
+            <div class="form-group">
+              <label for="editCategory">ប្រភេទផលិតផល *</label>
+              <select id="editCategory" required>
+                <option value="insecticide">ថ្នាំសម្លាប់សត្វល្អិត</option>
+                <option value="herbicide">ថ្នាំកំចាត់ស្មៅ</option>
+                <option value="fungicide">ថ្នាំការពារជំងឺផ្សិត</option>
+                <option value="fertilizer">ជីបំប៉នស្លឹក</option>
+              </select>
+            </div>
           </div>
-          <div class="form-group">
-            <label for="editCategory">ប្រភេទផលិតផល *</label>
-            <select id="editCategory" required>
-              <option value="insecticide">ថ្នាំសម្លាប់សត្វល្អិត</option>
-              <option value="herbicide">ថ្នាំកំចាត់ស្មៅ</option>
-              <option value="fungicide">ថ្នាំការពារជំងឺផ្សិត</option>
-              <option value="fertilizer">ជីបំប៉នស្លឹក</option>
-            </select>
-          </div>
-        </div>
 
-        <div class="form-row">
-          <div class="form-group">
-            <label for="editBrand">ម៉ាក / ប្រភព</label>
-            <input type="text" id="editBrand" placeholder="ឧ. គោខ្មែរ, Bayer, FMC" />
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editBrand">ម៉ាក / ប្រភព</label>
+              <input type="text" id="editBrand" placeholder="ឧ. គោខ្មែរ, Bayer, FMC" />
+            </div>
+            <div class="form-group">
+              <label for="editIngredient">ធាតុសកម្ម</label>
+              <input type="text" id="editIngredient" placeholder="ឧ. Oxadiazon 25% EC" />
+            </div>
           </div>
-          <div class="form-group">
-            <label for="editIngredient">ធាតុសកម្ម</label>
-            <input type="text" id="editIngredient" placeholder="ឧ. Oxadiazon 25% EC" />
-          </div>
-        </div>
 
-        <div class="form-row">
-          <div class="form-group">
-            <label for="editUnit">ទំហំ / ឯកតា</label>
-            <input type="text" id="editUnit" placeholder="ឧ. ដប 500 ml ឬ កញ្ចប់ 15 g" />
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editUnit">ទំហំ / ឯកតា</label>
+              <input type="text" id="editUnit" placeholder="ឧ. ដប 500 ml ឬ កញ្ចប់ 15 g" />
+            </div>
+            <div class="form-group">
+              <label for="editPrice">តម្លៃ (រៀល) — ទុកទទេបើ «ទាក់ទងសួរតម្លៃ»</label>
+              <input type="number" id="editPrice" inputmode="numeric" min="0" step="100" placeholder="ឧ. 35000 ឬទុកទទេ" />
+            </div>
           </div>
-          <div class="form-group">
-            <label for="editPrice">តម្លៃ (រៀល) — ទុកទទេបើ «ទាក់ទងសួរតម្លៃ»</label>
-            <input type="number" id="editPrice" min="0" step="100" placeholder="ឧ. 35000 ឬទុកទទេ" />
-          </div>
-        </div>
 
-        <div class="form-row">
-          <div class="form-group">
-            <label for="editRegistration">លេខបញ្ជីកា / ស្តង់ដារ</label>
-            <input type="text" id="editRegistration" placeholder="ឧ. FR01 11911/0825 AVC-GDA" />
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editRegistration">លេខបញ្ជីកា / ស្តង់ដារ</label>
+              <input type="text" id="editRegistration" placeholder="ឧ. FR01 11911/0825 AVC-GDA" />
+            </div>
+            <div class="form-group">
+              <label for="editVideoUrl">តំណវីដេអូ (បើមាន)</label>
+              <input type="text" id="editVideoUrl" placeholder="ឧ. videos.html (ឬទុកទទេ)" />
+            </div>
           </div>
+
           <div class="form-group">
-            <label for="editVideoUrl">តំណវីដេអូ (បើមាន)</label>
-            <input type="text" id="editVideoUrl" placeholder="ឧ. videos.html (ឬទុកទទេ)" />
+            <label for="editSummary">ការពិពណ៌នាសង្ខេបលើកាតផលិតផល *</label>
+            <textarea id="editSummary" rows="2" required placeholder="សង្ខេបប្រសិទ្ធភាពសំខាន់ៗរបស់ផលិតផល..."></textarea>
           </div>
-        </div>
 
-        <div class="form-group">
-          <label for="editSummary">ការពិពណ៌នាសង្ខេបលើកាតផលិតផល *</label>
-          <textarea id="editSummary" rows="2" required placeholder="សង្ខេបប្រសិទ្ធភាពសំខាន់ៗរបស់ផលិតផល..."></textarea>
-        </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="editCrops">ដំណាំគោលដៅ</label>
+              <input type="text" id="editCrops" placeholder="ឧ. ស្រូវ, បន្លែ, ស្វាយ..." />
+            </div>
+            <div class="form-group">
+              <label for="editTargets">ប្រសិទ្ធភាពលើ (សត្វល្អិត / ស្មៅ / ជំងឺ)</label>
+              <input type="text" id="editTargets" placeholder="ឧ. ដង្កូវមូរស្លឹក, មមាចត្នោត..." />
+            </div>
+          </div>
 
-        <div class="form-row">
           <div class="form-group">
-            <label for="editCrops">ដំណាំគោលដៅ</label>
-            <input type="text" id="editCrops" placeholder="ឧ. ស្រូវ, បន្លែ, ស្វាយ..." />
+            <label for="editDosage">ការណែនាំប្រើប្រាស់</label>
+            <textarea id="editDosage" rows="2" placeholder="ឧ. លាយ 20ml ក្នុងទឹក 20 លីត្រ ឬអានតាមស្លាកដប..."></textarea>
           </div>
+
           <div class="form-group">
-            <label for="editTargets">ប្រសិទ្ធភាពលើ (សត្វល្អិត / ស្មៅ / ជំងឺ)</label>
-            <input type="text" id="editTargets" placeholder="ឧ. ដង្កូវមូរស្លឹក, មមាចត្នោត..." />
+            <label for="editSafety">សារសុវត្ថិភាព</label>
+            <input type="text" id="editSafety" placeholder="ឧ. ត្រូវចាក់សោរ និងរក្សាទុកឱ្យផុតពីដៃក្មេង។" />
           </div>
-        </div>
-
-        <div class="form-group">
-          <label for="editDosage">ការណែនាំប្រើប្រាស់</label>
-          <textarea id="editDosage" rows="2" placeholder="ឧ. លាយ 20ml ក្នុងទឹក 20 លីត្រ ឬអានតាមស្លាកដប..."></textarea>
-        </div>
-
-        <div class="form-group">
-          <label for="editSafety">សារសុវត្ថិភាព</label>
-          <input type="text" id="editSafety" placeholder="ឧ. ត្រូវចាក់សោរ និងរក្សាទុកឱ្យផុតពីដៃក្មេង។" />
         </div>
 
         <div class="editor-modal-footer">
           <button type="button" class="btn btn-secondary" id="cancelEditorBtn">បោះបង់</button>
-          <button type="submit" class="btn btn-primary">រក្សាទុកផលិតផល</button>
+          <button type="submit" class="btn btn-primary" id="saveProductBtn">រក្សាទុក</button>
+          <button type="button" class="btn btn-telegram hidden" id="saveAndPublishProductBtn">រក្សាទុក &amp; ផ្សាយផ្ទាល់</button>
         </div>
       </form>
     </div>
